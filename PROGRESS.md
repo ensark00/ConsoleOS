@@ -69,3 +69,9 @@ Last Updated: 2026-12-28
 - Verified matching SHA-256 for staged portable, dist portable and installer payload: FD5FE03C73E7D74081CCD849B87BBCD8F3B39077664CF6FFD479D10B6EEDE87C. Previous portable retained in artifacts/previous-portable-v1. Setup executable itself was not rebuilt in this feedback pass.
 - Manual checks still needed: actual Xbox/Sony battery reading, physical controller Shift/navigation, text overflow across real displays/DPI settings, and perceived animation/popup appearance. Native Sony battery telemetry remains unavailable. No foreground windows were opened to avoid disturbing playback.
 - GitHub: created the public ensark00/ConsoleOS repository in the user's authenticated browser. Local source-only commit was created; direct Git push failed because terminal DNS could not resolve github.com. Repository contents/release still need upload. Personal profile/cache data and binaries excluded from tracked sources. Bilingual release notes prepared.
+
+## GitHub public release - 2026-12-28
+- GitHub app connected and repository write access verified for ensark00/ConsoleOS. Published 96 source/doc/CI files on main (commit 6deb5c35cc5c81d2683aaece036ce6ba8105ccce), excluding user data, local caches and generated build directories.
+- Public repository and bilingual English/Turkish About description, README and release notes verified in the browser. Added Windows/open-source/game-launcher topics.
+- GitHub Actions run 52382923543: build-and-test and release-portable jobs both completed successfully. Release v1.0.0 published and verified: https://github.com/ensark00/ConsoleOS/releases/tag/v1.0.0. Assets include ConsoleOS-win-x64-Portable.exe (179 MB) and SHA256SUMS.txt; source zip/tar.gz supplied by GitHub.
+- The public binary was built by GitHub Actions from the published source, not uploaded from the local staged EXE. Its checksum is supplied in the release assets. It remains unsigned and hardware/manual limitations above are unchanged.
