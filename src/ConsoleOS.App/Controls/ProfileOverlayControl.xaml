@@ -1,0 +1,119 @@
+<UserControl x:Class="ConsoleOS.App.Controls.ProfileOverlayControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#EE050912">
+    <Grid Margin="48">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,24,0,28">
+            <TextBlock x:Name="TitleText" Text="Profil Seç" FontSize="36" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="SubtitleText" Text="ConsoleOS yerel profilinizi seçin veya yeni bir profil oluşturun."
+                       FontSize="15" Foreground="#A3B3CE" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- Profile Cards View -->
+        <Grid x:Name="SelectPanel" Grid.Row="1" VerticalAlignment="Center">
+            <StackPanel HorizontalAlignment="Center">
+                <ItemsControl x:Name="ProfilesList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Margin="14" Padding="0" Background="Transparent" BorderThickness="0"
+                                    Tag="{Binding}" Click="OnProfileCardClicked" Cursor="Hand">
+                                <Border x:Name="CardBorder" Width="210" Height="260" CornerRadius="22"
+                                        Background="#131E34" BorderThickness="2" BorderBrush="#2AFFFFFF" Padding="18">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Border Width="112" Height="112" CornerRadius="56"
+                                                Background="{Binding AvatarBrush}" BorderBrush="#66FFFFFF" BorderThickness="2">
+                                            <TextBlock Text="{Binding Initials}" FontSize="40" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Username}" FontSize="20" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" Margin="0,18,0,4"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding BadgeText}" FontSize="13" Foreground="#90A8CE"
+                                                   HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                    <Button x:Name="NewProfileBtn" Content="+ Yeni Profil" Style="{StaticResource ConsolePillButton}"
+                            Click="OnShowCreateClicked" Margin="8,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- PIN Verification Modal inside Profile Selector -->
+        <Border x:Name="PinPanel" Grid.Row="1" Visibility="Collapsed"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="#141F36" BorderBrush="#44FFFFFF" BorderThickness="1.5"
+                CornerRadius="22" Padding="32" Width="440">
+            <StackPanel>
+                <TextBlock x:Name="PinPromptTitle" Text="PIN Girin" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock x:Name="PinNoticeLabel" TextWrapping="Wrap" FontSize="12" Foreground="#90A8CE" Margin="0,8,0,16"/>
+                <PasswordBox x:Name="PinVerifyBox" FontSize="22" Padding="12,8" Background="#0B1324" Foreground="White"
+                             BorderBrush="#44FFFFFF" KeyDown="OnPinBoxKeyDown"/>
+                <TextBlock x:Name="PinErrorText" Foreground="#FF6B6B" FontSize="13" Margin="0,8,0,0" Visibility="Collapsed"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button x:Name="PinCancelBtn" Content="İptal" Style="{StaticResource ConsolePillButton}" Click="OnPinCancel" Margin="0,0,10,0"/>
+                    <Button x:Name="PinConfirmBtn" Content="Devam Et" Style="{StaticResource AccentPillButton}" Click="OnPinConfirm"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Create Profile Panel -->
+        <Border x:Name="CreatePanel" Grid.Row="1" Visibility="Collapsed"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="#131E34" BorderBrush="#44FFFFFF" BorderThickness="1.5"
+                CornerRadius="24" Padding="32" Width="540">
+            <StackPanel>
+                <TextBlock x:Name="CreateTitleText" Text="ConsoleOS Profili Oluştur" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                <TextBlock x:Name="UsernameLabel" Text="Kullanıcı Adı" FontSize="13" Foreground="#A3B3CE" Margin="0,0,0,6"/>
+                <TextBox x:Name="UsernameInput" FontSize="18" Padding="12,9" Background="#0B1324" Foreground="White" BorderBrush="#44FFFFFF"/>
+
+                <TextBlock x:Name="AccentLabel" Text="Tema Rengi" FontSize="13" Foreground="#A3B3CE" Margin="0,16,0,6"/>
+                <StackPanel Orientation="Horizontal" x:Name="AccentPickerPanel">
+                    <RadioButton Content="Azure" Tag="#2F80FF" IsChecked="True" Foreground="White" Margin="0,0,14,0"/>
+                    <RadioButton Content="Cyan" Tag="#00B4D8" Foreground="White" Margin="0,0,14,0"/>
+                    <RadioButton Content="Violet" Tag="#7C5CFF" Foreground="White" Margin="0,0,14,0"/>
+                    <RadioButton Content="Emerald" Tag="#10B981" Foreground="White" Margin="0,0,14,0"/>
+                    <RadioButton Content="Crimson" Tag="#F43F5E" Foreground="White"/>
+                </StackPanel>
+
+                <TextBlock Text="Avatar" FontSize="13" Foreground="#A3B3CE" Margin="0,14,0,6"/>
+                <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="AvatarPicker" SelectedIndex="0" FontSize="15" Padding="6">
+                    <ComboBoxItem Tag="orbit">Initials</ComboBoxItem>
+                    <ComboBoxItem Tag="nova">Nova ✦</ComboBoxItem>
+                    <ComboBoxItem Tag="pulse">Pulse ◆</ComboBoxItem>
+                    <ComboBoxItem Tag="shield">Shield ◈</ComboBoxItem>
+                </ComboBox>
+                <TextBlock x:Name="PinCreateLabel" Text="İsteğe Bağlı Profil PIN'i" FontSize="13" Foreground="#A3B3CE" Margin="0,16,0,6"/>
+                <PasswordBox x:Name="PinCreateBox" FontSize="18" Padding="12,8" Background="#0B1324" Foreground="White" BorderBrush="#44FFFFFF"/>
+                <TextBlock x:Name="CreatePinNoticeText" TextWrapping="Wrap" FontSize="12" Foreground="#90A8CE" Margin="0,8,0,0"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                    <Button x:Name="CreateCancelBtn" Content="İptal" Style="{StaticResource ConsolePillButton}" Click="OnCreateCancel" Margin="0,0,12,0"/>
+                    <Button x:Name="CreateSaveBtn" Content="Devam Et" Style="{StaticResource AccentPillButton}" Click="OnCreateSave"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="FooterHint" Grid.Row="2" HorizontalAlignment="Center" Foreground="#7A8FB3" FontSize="13"
+                   Text="◀ ▶ Profil Seç  •  A / Cross Onayla  •  X / Square Yeni Profil"/>
+    </Grid>
+</UserControl>
+
+

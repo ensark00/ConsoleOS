@@ -1,0 +1,143 @@
+<UserControl x:Class="ConsoleOS.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Margin="44,16,44,64" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1040">
+            <TextBlock Text="Ayarlar Merkezi / Settings" FontSize="32" FontWeight="Bold" Margin="0,0,0,18"/>
+
+            <!-- 1. Görünüm / Appearance -->
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="20" Padding="22" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Görünüm / Appearance" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                    <UniformGrid Columns="3" Margin="0,0,0,10">
+                        <StackPanel Margin="0,0,14,10">
+                            <TextBlock Text="Dil / Language" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="LanguageCombo" SelectionChanged="OnAppearanceChanged">
+                                <ComboBoxItem Content="Türkçe (tr-TR)" Tag="tr-TR"/>
+                                <ComboBoxItem Content="English (en-US)" Tag="en-US"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,10">
+                            <TextBlock Text="Tema / Theme" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="ThemeCombo" SelectionChanged="OnAppearanceChanged"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Kart Boyutu / Card Size" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="CardSizeCombo" SelectionChanged="OnAppearanceChanged"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="3">
+                        <CheckBox x:Name="ReducedMotionCheck" Content="Hareket Azaltma / Reduced Motion" Foreground="White" Checked="OnAppearanceCheckChanged" Unchecked="OnAppearanceCheckChanged"/>
+                        <CheckBox x:Name="LowPowerCheck" Content="Düşük Güç Modu / Low-Power Mode" Foreground="White" Checked="OnAppearanceCheckChanged" Unchecked="OnAppearanceCheckChanged"/>
+                        <CheckBox x:Name="Clock24Check" Content="24 Saat Biçimi / 24h Clock" Foreground="White" Checked="OnAppearanceCheckChanged" Unchecked="OnAppearanceCheckChanged"/>
+                    </UniformGrid>
+                    <WrapPanel Margin="0,12,0,0">
+                        <TextBlock Text="Arayüz Ölçeği / UI Scale:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <Slider x:Name="ScaleSlider" Width="180" Minimum="0.85" Maximum="1.4" TickFrequency="0.05" IsSnapToTickEnabled="True" ValueChanged="OnScaleChanged"/>
+                        <TextBlock x:Name="ScaleValueText" Text="100%" VerticalAlignment="Center" Margin="10,0,24,0"/>
+                        <CheckBox x:Name="OnlineArtworkCheck" Content="İsteğe Bağlı Çevrimiçi Kapak (Steam CDN)" Foreground="White" Checked="OnAppearanceCheckChanged" Unchecked="OnAppearanceCheckChanged"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Çift ve Çoklu Monitör / Multi-Monitor -->
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="20" Padding="22" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Çift ve Çoklu Monitör / Multi-Monitor" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="MonitorsSummaryText" Foreground="#98B2D8" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,14,10">
+                            <TextBlock Text="Çalışma Modu / Monitor Mode" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="MonitorModeCombo" SelectionChanged="OnMonitorSettingChanged"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,10">
+                            <TextBlock Text="Konsol Ekranı / Console Display" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="ConsoleMonitorCombo" SelectionChanged="OnMonitorSettingChanged"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Yardımcı Ekran / Companion Display" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="CompanionMonitorCombo" SelectionChanged="OnMonitorSettingChanged"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <Button Content="Windows Ekran Ayarlarını Aç" Style="{StaticResource ConsolePillButton}" Click="OnOpenDisplaySettings" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. Kontrolcü / Controller -->
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="20" Padding="22" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Kontrolcü / Controller" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="3" Margin="0,0,0,10">
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Tuş Simgeleri / Button Glyphs" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="GlyphCombo" SelectionChanged="OnControllerChanged"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Analog Deadzone" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <Slider x:Name="DeadzoneSlider" Minimum="0.1" Maximum="0.45" ValueChanged="OnControllerSliderChanged"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Tekrar Gecikmesi / Repeat Delay (ms)" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <Slider x:Name="RepeatSlider" Minimum="180" Maximum="600" ValueChanged="OnControllerSliderChanged"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <WrapPanel Margin="0,8,0,8">
+                        <CheckBox x:Name="VibrationCheck" Content="Titreşim / Vibration" Foreground="White" Margin="0,0,20,0" Checked="OnControllerCheckChanged" Unchecked="OnControllerCheckChanged"/>
+                        <Button Content="Titreşimi Test Et / Test Rumble" Style="{StaticResource ConsolePillButton}" Click="OnTestRumbleClick" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="ControllerLiveStatusText" Text="Live input: waiting..." VerticalAlignment="Center" Foreground="#89B4FF" TextWrapping="Wrap" MaxWidth="450"/>
+                    </WrapPanel>
+                    <TextBlock Text="Hızlı Kontrol Merkezi Kısayolu: F12 veya LB + RB + Start (Oyun girişleriyle çakışmaz)" FontSize="12.5" Foreground="#90A8CE"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 4. Başlangıç ve Profil / Startup & Profiles -->
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="20" Padding="22" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Başlangıç ve Profil / Startup &amp; Profiles" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="3" Margin="0,0,0,12">
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Açılış Animasyonu" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="BootModeCombo" SelectionChanged="OnStartupSettingChanged"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Profil Başlangıcı" Foreground="#A3B3CE" FontSize="12.5" Margin="0,0,0,4"/>
+                            <ComboBox Style="{StaticResource ConsoleComboBox}" x:Name="ProfileStartupCombo" SelectionChanged="OnStartupSettingChanged"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Bottom">
+                            <CheckBox x:Name="StartupSoundCheck" Content="Açılış Sesi / Boot Chime" Foreground="White" Checked="OnStartupCheckChanged" Unchecked="OnStartupCheckChanged"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="2">
+                        <CheckBox x:Name="StartWithWindowsCheck" Content="Windows oturum açılışında ConsoleOS'u başlat" Foreground="White" Checked="OnStartWithWindowsChanged" Unchecked="OnStartWithWindowsChanged" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="StartFullscreenCheck" Content="Tam ekran başlat / Start Fullscreen" Foreground="White" Checked="OnStartupCheckChanged" Unchecked="OnStartupCheckChanged" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="RememberScreenCheck" Content="Son ekranı hatırla / Remember Last Screen" Foreground="White" Checked="OnStartupCheckChanged" Unchecked="OnStartupCheckChanged"/>
+                        <CheckBox x:Name="ThrottleGameCheck" Content="Oyun açıkken kaynak tüketimini düşür" Foreground="White" Checked="OnStartupCheckChanged" Unchecked="OnStartupCheckChanged"/>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- 5. Kütüphane ve Sistem / Library & System -->
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="20" Padding="22" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="Kütüphane ve Sistem / Library &amp; System" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <WrapPanel Margin="0,0,0,12">
+                        <Button Content="Kütüphaneyi Yeniden Tara" Style="{StaticResource AccentPillButton}" Click="OnRescanLibraryClick" Margin="0,0,10,8"/>
+                        <Button Content="Windows Ses Ayarları" Style="{StaticResource ConsolePillButton}" Click="OnOpenSoundSettings" Margin="0,0,10,8"/>
+                        <Button Content="Windows Ağ Ayarları" Style="{StaticResource ConsolePillButton}" Click="OnOpenNetworkSettings" Margin="0,0,10,8"/>
+                        <Button Content="Gizlenen Uygulamaları Göster" Style="{StaticResource ConsolePillButton}" Click="OnUnhideAllClick" Margin="0,0,10,8"/>
+                    </WrapPanel>
+                    <TextBlock TextWrapping="Wrap" x:Name="SystemSummaryText" FontSize="13" Foreground="#98B2D8" Margin="0,0,0,10"/>
+                    <TextBlock Text="Son Sistem / Hata Kayıtları:" FontSize="13" Foreground="#A3B3CE" Margin="0,4,0,6"/>
+                    <Border Background="#091020" CornerRadius="12" Padding="10" MaxHeight="170">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="LogsText" FontFamily="Consolas" FontSize="11.5" Foreground="#B5C9E8" TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+
+

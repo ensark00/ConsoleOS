@@ -1,0 +1,129 @@
+<UserControl x:Class="ConsoleOS.App.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:ConsoleOS.App.Controls">
+    <Grid>
+        <!-- Dynamic cinematic backdrop image (crossfaded when focused card changes) -->
+        <Image x:Name="HeroBackdrop" Stretch="UniformToFill" Opacity="0.30" RenderOptions.BitmapScalingMode="LowQuality">
+            <Image.Effect>
+                <BlurEffect Radius="38"/>
+            </Image.Effect>
+        </Image>
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#44060A14" Offset="0"/>
+                    <GradientStop Color="#CC060A14" Offset="0.55"/>
+                    <GradientStop Color="#FA060A14" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <ScrollViewer x:Name="HomeScroll" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly">
+            <StackPanel Margin="48,20,48,72">
+                <!-- Focused Hero Card Details Banner -->
+                <Border Background="#990E172A" BorderBrush="#2AFFFFFF" BorderThickness="1"
+                        CornerRadius="26" Padding="28" Margin="0,0,0,28">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Width="148" Height="196" CornerRadius="18" Background="#13213D"
+                                BorderBrush="#44FFFFFF" BorderThickness="1.5" ClipToBounds="True" Margin="0,0,28,0">
+                            <Image x:Name="SelectedCoverImage" Stretch="UniformToFill"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <WrapPanel VerticalAlignment="Center">
+                                <Border Width="34" Height="34" CornerRadius="8" Background="#1E2D4D" Margin="0,0,12,0" ClipToBounds="True">
+                                    <Image x:Name="SelectedIconImage" Stretch="Uniform"/>
+                                </Border>
+                                <Border Background="#22365E" CornerRadius="10" Padding="10,4" Margin="0,0,10,0">
+                                    <TextBlock x:Name="SelectedSourceBadge" Text="LIBRARY" FontSize="12" FontWeight="SemiBold" Foreground="#98C4FF"/>
+                                </Border>
+                                <TextBlock x:Name="SelectedLastUsedText" Text="" FontSize="13" Foreground="#9FB2D1" VerticalAlignment="Center"/>
+                            </WrapPanel>
+
+                            <TextBlock x:Name="SelectedTitleText" Text="ConsoleOS" FontSize="38" FontWeight="Bold"
+                                       Margin="0,10,0,6" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="SelectedPathText" Text="" FontSize="13" Foreground="#89A0C4"
+                                       TextTrimming="CharacterEllipsis" Margin="0,0,0,18"/>
+
+                            <WrapPanel Orientation="Horizontal">
+                                <Button x:Name="LaunchBtn" Content="Başlat" Style="{StaticResource AccentPillButton}"
+                                        Click="OnLaunchSelected" Margin="0,0,12,8" Padding="28,12" FontSize="16"/>
+                                <Button x:Name="PinBtn" Content="Sabitle" Style="{StaticResource ConsolePillButton}"
+                                        Click="OnPinSelected" Margin="0,0,10,8"/>
+                                <Button x:Name="FavoriteBtn" Content="Favori" Style="{StaticResource ConsolePillButton}"
+                                        Click="OnFavoriteSelected" Margin="0,0,10,8"/>
+                                <Button x:Name="DetailsBtn" Content="Ayrıntılar" Style="{StaticResource ConsolePillButton}"
+                                        Click="OnDetailsSelected" Margin="0,0,10,8"/>
+                                <Button x:Name="OpenOtherScreenBtn" Content="Diğer Ekranda Aç" Style="{StaticResource ConsolePillButton}"
+                                        Click="OnLaunchOtherScreen" Visibility="Collapsed" Margin="0,0,10,8"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Horizontal Sections -->
+                <ItemsControl x:Name="RowsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,26">
+                                <TextBlock Text="{Binding SectionTitle}" FontSize="22" FontWeight="SemiBold" Margin="4,0,0,12"/>
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                    <ItemsControl ItemsSource="{Binding Items}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Margin="15,16,15,16" Style="{StaticResource CardButton}" controls:CardMotion.Selected="{Binding IsSelected}" controls:CardMotion.Enabled="{Binding Animate}"
+                                                        Tag="{Binding}" Click="OnCardClicked" GotFocus="OnCardFocused" MouseEnter="OnCardHovered" Cursor="Hand">
+                                                    <Border Width="{Binding CardWidth}" Height="{Binding CardHeight}" CornerRadius="18"
+                                                            Background="#121E36" BorderBrush="{Binding FocusBorderBrush}"
+                                                            BorderThickness="{Binding FocusBorderThickness}" ClipToBounds="True">
+                                                        <Grid>
+                                                            <Image Source="{Binding CoverPath}" Stretch="Uniform" Margin="10,10,10,58"/>
+                                                            <Border VerticalAlignment="Bottom" Padding="12,8,12,10" Background="#E6050A14">
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"
+                                                                               TextTrimming="CharacterEllipsis"/>
+                                                                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#98B2D8"
+                                                                               TextTrimming="CharacterEllipsis"/>
+                                                                </StackPanel>
+                                                            </Border>
+                                                            <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8"
+                                                                    Background="#AA0A1428" CornerRadius="8" Padding="7,3"
+                                                                    Visibility="{Binding RunningVisibility}">
+                                                                <TextBlock Text="● RUNNING" FontSize="10" FontWeight="Bold" Foreground="#4ADE80"/>
+                                                            </Border>
+                                                        </Grid>
+                                                    </Border>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border x:Name="EmptyStatePanel" Visibility="Collapsed" Background="#101B30" CornerRadius="20" Padding="32">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock x:Name="EmptyTitle" Text="Kütüphane taranıyor..." FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="EmptySub" Text="Yüklü oyunlar ve Windows uygulamaları arka planda keşfediliyor."
+                                   FontSize="14" Foreground="#9BB0D1" Margin="0,8,0,16" HorizontalAlignment="Center"/>
+                        <Button Content="Şimdi Tara / Rescan" Style="{StaticResource AccentPillButton}" Click="OnRescanClicked" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
+
+

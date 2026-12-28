@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>ConsoleOS.Setup</RootNamespace>
+    <AssemblyName>ConsoleOS.Setup</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>ConsoleOS Setup</Product>
+    <Description>Installer and uninstaller for ConsoleOS</Description>
+    <ApplicationIcon>..\ConsoleOS.App\Assets\ConsoleOS.ico</ApplicationIcon>
+  </PropertyGroup>
+</Project>

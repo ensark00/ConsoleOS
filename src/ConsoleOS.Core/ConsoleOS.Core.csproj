@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>ConsoleOS.Core</RootNamespace>
+    <AssemblyName>ConsoleOS.Core</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>ConsoleOS Contributors</Authors>
+    <Description>Core domain models, settings, caching, search, and service contracts for ConsoleOS.</Description>
+  </PropertyGroup>
+</Project>

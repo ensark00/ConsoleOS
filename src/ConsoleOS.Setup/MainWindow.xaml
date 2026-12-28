@@ -1,0 +1,54 @@
+<Window x:Class="ConsoleOS.Setup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ConsoleOS Setup v1.0.0"
+        Width="600" Height="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#080E1C" Foreground="#F4F7FC">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="ConsoleOS v1.0.0" FontSize="28" FontWeight="Bold"/>
+            <TextBlock x:Name="SubtitleText" Text="Windows Konsol Ortamı Kurulum Sihirbazı" FontSize="14" Foreground="#98B2D8" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Install View -->
+        <StackPanel x:Name="InstallPanel" Grid.Row="1">
+            <TextBlock Text="Kurulum Klasörü / Install Folder" FontSize="13" Foreground="#A3B3CE" Margin="0,0,0,6"/>
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="InstallDirBox" Padding="10,7" Background="#101B30" Foreground="White" BorderBrush="#33FFFFFF" Margin="0,0,8,0"/>
+                <Button Grid.Column="1" Content="Gözat..." Click="OnBrowseClick" Padding="14,7"/>
+            </Grid>
+
+            <CheckBox x:Name="StartMenuCheck" Content="Başlat Menüsü kısayolu oluştur / Create Start Menu shortcut" IsChecked="True" Foreground="White" Margin="0,0,0,10"/>
+            <CheckBox x:Name="DesktopCheck" Content="Masaüstü kısayolu oluştur / Create Desktop shortcut" Foreground="White" Margin="0,0,0,10"/>
+            <CheckBox x:Name="AutoStartCheck" Content="Windows oturum açılışında başlat (isteğe bağlı) / Start on sign-in" Foreground="White" Margin="0,0,0,16"/>
+            <CheckBox x:Name="LaunchAfterCheck" Content="Kurulumdan sonra ConsoleOS'u başlat" IsChecked="True" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Uninstall View -->
+        <StackPanel x:Name="UninstallPanel" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="ConsoleOS bilgisayarınızdan kaldırılacak. Kişisel dosyalarınıza dokunulmaz."
+                       TextWrapping="Wrap" FontSize="14.5" Margin="0,0,0,16"/>
+            <CheckBox x:Name="RemoveDataCheck" Content="ConsoleOS ayarlarını ve profillerini de temizle (varsayılan: koru)" Foreground="#FFD6D6"/>
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#89B4FF" FontSize="13"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="SwitchModeBtn" Content="Kaldır / Uninstall" Click="OnSwitchModeClick" Padding="14,8" Margin="0,0,10,0"/>
+                <Button x:Name="PrimaryActionBtn" Content="Kur / Install" Click="OnPrimaryActionClick" Background="#2F80FF" Foreground="White" FontWeight="SemiBold" Padding="22,8"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

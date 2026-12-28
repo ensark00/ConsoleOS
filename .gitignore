@@ -1,0 +1,20 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+TestResults/
+
+# Workspace NuGet & Publish outputs
+.nuget-appdata/
+NuGet.Config
+artifacts/
+dist/
+
+# Logs and local user data
+logs/
+*.log
+
+.dotnet-home/

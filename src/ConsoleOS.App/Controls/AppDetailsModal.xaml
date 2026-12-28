@@ -1,0 +1,47 @@
+<UserControl x:Class="ConsoleOS.App.Controls.AppDetailsModal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#D2040811">
+    <Border Background="#111C33" BorderBrush="#44FFFFFF" BorderThickness="1.5" CornerRadius="24"
+            Width="760" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Width="132" Height="174" CornerRadius="16" Background="#0A1324" ClipToBounds="True" Margin="0,0,20,0">
+                    <Image x:Name="CoverPreview" Stretch="UniformToFill"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="TitleText" FontSize="28" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="MetaText" FontSize="13.5" Foreground="#98B2D8" Margin="0,6,0,8" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="PathText" FontSize="12.5" Foreground="#7A95BD" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Yeniden Adlandır / Custom Title" FontSize="12.5" Foreground="#A3B3CE" Margin="0,0,0,4"/>
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="RenameBox" FontSize="15" Padding="10,7" Background="#091122" Foreground="White" BorderBrush="#33FFFFFF" Margin="0,0,8,0"/>
+                <Button Grid.Column="1" Content="Kaydet" Style="{StaticResource ConsolePillButton}" Click="OnSaveRename"/>
+            </Grid>
+
+            <WrapPanel Margin="0,0,0,14">
+                <Button Content="Başlat / Launch" Style="{StaticResource AccentPillButton}" Click="OnLaunchThis" Margin="0,0,8,8"/>
+                <Button x:Name="OpenThisBtn" Content="Bu Ekranda Aç" Style="{StaticResource ConsolePillButton}" Click="OnOpenThisScreen" Margin="0,0,8,8"/>
+                <Button x:Name="OpenOtherBtn" Content="Diğer Ekranda Aç" Style="{StaticResource ConsolePillButton}" Click="OnOpenOtherScreen" Margin="0,0,8,8"/>
+                <Button x:Name="SetDefaultBtn" Content="Varsayılan Ekranı Ayarla" Style="{StaticResource ConsolePillButton}" Click="OnSetDefaultScreen" Margin="0,0,8,8"/>
+                <Button x:Name="PinBtn" Content="Sabitle" Style="{StaticResource ConsolePillButton}" Click="OnTogglePin" Margin="0,0,8,8"/>
+                <Button x:Name="FavBtn" Content="Favori" Style="{StaticResource ConsolePillButton}" Click="OnToggleFavorite" Margin="0,0,8,8"/>
+                <Button Content="Özel Kapak Seç" Style="{StaticResource ConsolePillButton}" Click="OnPickCover" Margin="0,0,8,8"/>
+                <Button Content="Uygulamayı Gizle" Style="{StaticResource ConsolePillButton}" Click="OnHideApp" Margin="0,0,8,8"/>
+            </WrapPanel>
+
+            <Button Content="Kapat" Style="{StaticResource ConsolePillButton}" Click="OnClose" HorizontalAlignment="Right"/>
+        </StackPanel>
+    </Border>
+</UserControl>

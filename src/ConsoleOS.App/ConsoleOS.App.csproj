@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>ConsoleOS.App</RootNamespace>
+    <AssemblyName>ConsoleOS</AssemblyName>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>ConsoleOS</AssemblyTitle>
+    <Product>ConsoleOS</Product>
+    <Description>PlayStation-inspired open-source Windows console interface</Description>
+    <ApplicationIcon>Assets\ConsoleOS.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ConsoleOS.Core\ConsoleOS.Core.csproj" />
+    <ProjectReference Include="..\ConsoleOS.Windows\ConsoleOS.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\ConsoleOS.ico" />
+  </ItemGroup>
+</Project>

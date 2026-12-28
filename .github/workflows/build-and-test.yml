@@ -1,0 +1,68 @@
+name: Build, Test & Package ConsoleOS
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build Solution (Release)
+        run: dotnet build ConsoleOS.sln -c Release
+
+      - name: Run Automated Tests
+        run: dotnet run --project tests/ConsoleOS.Tests/ConsoleOS.Tests.csproj -c Release --no-build
+
+      - name: Publish Portable ConsoleOS (win-x64)
+        run: dotnet publish src/ConsoleOS.App/ConsoleOS.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/ConsoleOS-Portable-win-x64
+
+      - name: Publish Native Setup (win-x64)
+        run: |
+          dotnet publish src/ConsoleOS.Setup/ConsoleOS.Setup.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist/ConsoleOS-Installer-win-x64
+          New-Item -ItemType Directory -Force -Path dist/ConsoleOS-Installer-win-x64/payload | Out-Null
+          Copy-Item -Recurse -Force dist/ConsoleOS-Portable-win-x64/* dist/ConsoleOS-Installer-win-x64/payload/
+
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ConsoleOS-win-x64
+          path: dist/
+
+  release-portable:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ConsoleOS-win-x64
+          path: dist
+      - name: Publish first public portable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tags = gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { throw 'Could not list releases.' }
+          if ($tags -contains 'v1.0.0') { Write-Host 'Release already exists; leaving it unchanged.'; exit 0 }
+          $exe = 'dist/ConsoleOS-Portable-win-x64/ConsoleOS.exe'
+          $asset = 'ConsoleOS-win-x64-Portable.exe'
+          Copy-Item -LiteralPath $exe -Destination $asset
+          $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $asset" | Set-Content -Encoding ascii SHA256SUMS.txt
+          gh release create v1.0.0 $asset SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ConsoleOS v1.0.0 | Windows x64 Portable' --notes-file RELEASE_NOTES.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release publishing failed.' }
